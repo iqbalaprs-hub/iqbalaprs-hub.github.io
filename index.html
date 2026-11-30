@@ -452,17 +452,15 @@ section{padding:72px 0}
 .proj-body .shots-label{font:500 12px var(--mono);color:var(--muted);margin-top:8px}
 .shots-label a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media(min-width:900px){.p-olx .proj-body{padding:36px}}
-/* job description per company: lifecycle I was part of, then a STAR summary */
+/* job description per company: lifecycle I was part of, then one STAR sentence per duty, each opening with a verb */
 .cycle{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:500 11.5px/1 var(--mono)}
 .cycle b{font-weight:500;color:var(--muted)}
 .cycle ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .cycle li{padding:6px 9px;border-radius:999px;background:var(--surface);color:var(--ink)}
-.star{display:grid;gap:8px}
-.star>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:12px;background:var(--surface)}
-.star dt{font:600 11px/1.75 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-.star dd{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
-@media(min-width:900px){.p-olx .star{grid-template-columns:1fr 1fr}}
-@media(max-width:420px){.star>div{grid-template-columns:1fr;gap:4px}}
+.jd{list-style:none;display:grid;gap:10px}
+.jd li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.jd li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--pass)}
+@media(min-width:900px){.p-olx .jd{grid-template-columns:1fr 1fr;gap:12px 32px}}
 /* project art: screens of the features I tested, redrawn in HTML from the live product. Sizes inside .ox are the
    screen's own pixels (a 499px phone, a 1000px browser); zoom shrinks the whole screen to fit the frame. */
 .art{height:auto;background:radial-gradient(80% 90% at 10% 100%,var(--soft-a),transparent 65%),radial-gradient(70% 80% at 92% 0%,var(--soft-b),transparent 60%),#EEF1F4}
@@ -1260,12 +1258,12 @@ footer .wrap{display:grid;gap:14px}
           <h3 style="font-size:26px">OLX Indonesia</h3>
           <p class="shots-label">Live on Android, iOS and web · <a href="https://www.olx.co.id/" target="_blank" rel="noopener">OLX app ↗</a></p>
           <div class="cycle"><b>Involved in</b><ol><li>Requirements</li><li>Test design</li><li>Development</li><li>Deployment</li><li>Test maintenance</li></ol></div>
-          <dl class="star">
-            <div><dt>Situation</dt><dd>OLX Indonesia sells cars and motorcycles on Android, iOS and web. A wrong price estimate there costs sellers real money.</dd></div>
-            <div><dt>Task</dt><dd>Keep pricing and listing releases safe on every platform, from one automation codebase.</dd></div>
-            <div><dt>Action</dt><dd>I review requirements with product and engineering, write the test design and automate it in TypeScript with WebdriverIO, Appium and Playwright. Smoke tests run on every build; full regression runs on real LambdaTest devices before each release. I also built shared flows that other squads reuse.</dd></div>
-            <div><dt>Result</dt><dd>Price guidance, price recommendation, the ad form and My Ads filters shipped to production with tests on four platforms from one codebase. I keep those suites green as the features change.</dd></div>
-          </dl>
+          <ul class="jd">
+            <li>Reviewing pricing and listing requirements with product and engineering from the first draft, so the test design for cars and motorcycles is ready before development starts.</li>
+            <li>Automating Android, iOS and web tests from one TypeScript codebase with WebdriverIO, Appium and Playwright, so price guidance, price recommendation, the ad form and My Ads filters ship with coverage on four platforms.</li>
+            <li>Running smoke tests on every build and full regression on real LambdaTest devices before each release, which keeps wrong price estimates away from sellers.</li>
+            <li>Building shared test flows that other squads reuse, and maintaining the suites as features change after launch.</li>
+          </ul>
           <div class="tags"><span class="tag">TypeScript</span><span class="tag">WebdriverIO</span><span class="tag">Appium</span><span class="tag">Playwright</span><span class="tag">LambdaTest</span></div>
         </div>
       </article>
@@ -1296,12 +1294,11 @@ footer .wrap{display:grid;gap:14px}
           <span class="co-line">Telkom Indonesia · QA Engineer · 2023 to 2025</span>
           <h3>e-Katalog (INAPROC)</h3>
           <div class="cycle"><b>Involved in</b><ol><li>Requirements</li><li>Test plan</li><li>Development</li><li>Deployment &amp; UAT</li><li>Test maintenance</li></ol></div>
-          <dl class="star">
-            <div><dt>Situation</dt><dd>e-Katalog is the national procurement catalog where government buyers order from registered vendors.</dd></div>
-            <div><dt>Task</dt><dd>Own quality for each feature, from test plan to UAT.</dd></div>
-            <div><dt>Action</dt><dd>I reviewed requirements, wrote the test plans and built BDD automation in Ruby and Cucumber for REST, GraphQL and UI. I tested each deployment, supported UAT and updated the suites when features changed.</dd></div>
-            <div><dt>Result</dt><dd>Features reached UAT with automated API and UI coverage already in place.</dd></div>
-          </dl>
+          <ul class="jd">
+            <li>Planning tests for the national procurement catalog from requirement review onward, so every feature reached UAT with a test plan behind it.</li>
+            <li>Developing BDD automation in Ruby and Cucumber for REST, GraphQL and UI, giving each release automated API and UI coverage.</li>
+            <li>Testing every deployment and supporting UAT, then updating the suites whenever a feature changed.</li>
+          </ul>
           <a class="ext" href="https://katalog.inaproc.id/" target="_blank" rel="noopener">katalog.inaproc.id ↗</a>
           <div class="tags"><span class="tag">Ruby</span><span class="tag">Cucumber</span><span class="tag">GraphQL</span></div>
         </div>
@@ -1334,12 +1331,11 @@ footer .wrap{display:grid;gap:14px}
           <span class="co-line">SIRCLO · QA Engineer · 2022 to 2023</span>
           <h3>Commerce SaaS</h3>
           <div class="cycle"><b>Involved in</b><ol><li>Requirements</li><li>Test design</li><li>Development</li><li>Deployment</li><li>Test maintenance</li></ol></div>
-          <dl class="star">
-            <div><dt>Situation</dt><dd>Brands sell online through SIRCLO's commerce platform.</dd></div>
-            <div><dt>Task</dt><dd>Catch regressions before a release reaches the brands' stores.</dd></div>
-            <div><dt>Action</dt><dd>I joined at requirement review, wrote Cypress regression suites and API tests in Postman from the Swagger specs, ran them before every deployment and maintained them as features changed.</dd></div>
-            <div><dt>Result</dt><dd>Regressions turned up in pre-release runs, before brands saw them.</dd></div>
-          </dl>
+          <ul class="jd">
+            <li>Reviewing requirements for the commerce platform brands use to sell online, and designing regression tests while features were still in development.</li>
+            <li>Developing Cypress regression suites and API tests in Postman from the Swagger specs, run before every deployment so regressions surfaced before brands saw them.</li>
+            <li>Maintaining both suites as features changed, which kept the pre-release runs trustworthy.</li>
+          </ul>
           <div class="tags"><span class="tag">Cypress</span><span class="tag">Postman</span><span class="tag">Swagger</span></div>
         </div>
       </article>
@@ -1385,12 +1381,11 @@ footer .wrap{display:grid;gap:14px}
           <span class="co-line">Wehelpyou · QA Staff · 2021 to 2022</span>
           <h3>Wehelpyou Delivery</h3>
           <div class="cycle"><b>Involved in</b><ol><li>PRD review</li><li>Test plan</li><li>Development</li><li>Deployment</li><li>Test maintenance</li></ol></div>
-          <dl class="star">
-            <div><dt>Situation</dt><dd>Wehelpyou runs a delivery app on iOS and Android.</dd></div>
-            <div><dt>Task</dt><dd>Turn product requirements into test coverage for every release.</dd></div>
-            <div><dt>Action</dt><dd>I turned PRDs into test plans and test cases, tested each build by hand on both platforms and retested fixes up to deployment. Katalon covered the checks we repeated every release.</dd></div>
-            <div><dt>Result</dt><dd>Each release went out with a test plan traced back to its PRD.</dd></div>
-          </dl>
+          <ul class="jd">
+            <li>Translating PRDs for the iOS and Android delivery app into test plans and test cases, so every release traced back to its requirements.</li>
+            <li>Testing each build by hand on both platforms and retesting fixes up to deployment.</li>
+            <li>Automating the checks repeated every release with Katalon.</li>
+          </ul>
           <a class="ext" href="https://www.wehelpyou.id/" target="_blank" rel="noopener">wehelpyou.id ↗</a>
           <div class="tags"><span class="tag">Manual QA</span><span class="tag">Katalon</span></div>
         </div>
