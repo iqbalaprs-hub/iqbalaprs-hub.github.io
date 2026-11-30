@@ -854,17 +854,17 @@ footer .wrap{display:grid;gap:14px}
         <span class="sr">From requirement review to test maintenance</span>
         <span class="sz" aria-hidden="true"><span class="grad">From requirement review</span> to test maintenance</span>
         <span class="sz" aria-hidden="true"><span class="grad">5 years in QA,</span> across mobile, web and API</span>
-        <span class="sz" aria-hidden="true"><span class="grad">I test for human experience:</span> how it feels</span>
-        <span class="sz" aria-hidden="true"><span class="grad">I trained 18 QA engineers</span> in automation</span>
-        <span class="sz" aria-hidden="true"><span class="grad">One codebase,</span> four platforms tested</span>
+        <span class="sz" aria-hidden="true"><span class="grad">I'm human experience,</span> not just pass or fail</span>
+        <span class="sz" aria-hidden="true"><span class="grad">I taught API automation</span> to 18 QA engineers</span>
+        <span class="sz" aria-hidden="true"><span class="grad">Edge cases get found</span> at requirement review</span>
         <span class="sz" aria-hidden="true"><span class="grad">API checks first,</span> so UI tests stay small</span>
-        <span class="sz" aria-hidden="true"><span class="grad">When users hesitate,</span> I take note</span>
+        <span class="sz" aria-hidden="true"><span class="grad">I watch where users</span> slow down or get lost</span>
         <span class="sz" aria-hidden="true"><span class="grad">A flaky test is fixed</span> before new ones</span>
         <span class="sz" aria-hidden="true"><span class="grad">I keep suites small</span> enough to trust</span>
-        <span class="sz" aria-hidden="true"><span class="grad">Real devices in CI</span> on every build</span>
+        <span class="sz" aria-hidden="true"><span class="grad">A red build tells you</span> exactly what broke</span>
         <span class="sz" aria-hidden="true"><span class="grad">I maintain my tests</span> long after launch</span>
         <span class="sz" aria-hidden="true"><span class="grad">I write tests</span> my teammates can read</span>
-        <span class="sz" aria-hidden="true"><span class="grad">My bug reports</span> come with repro steps</span>
+        <span class="sz" aria-hidden="true"><span class="grad">Every bug I file</span> can be reproduced</span>
         <span class="typed" aria-hidden="true"><span class="grad" id="tA">From requirement review</span><span id="tB"> to test maintenance</span><span class="caret"></span></span>
       </h1>
       <p class="lead rv">I'm Iqbal, an SDET with 5 years in QA. I stay with each feature from the first requirement review through deployment, and I keep its automated tests working after launch.</p>
@@ -876,7 +876,7 @@ footer .wrap{display:grid;gap:14px}
       <ul class="checks rv">
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Android, iOS, web and API</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Real-device cloud in CI</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>18 QA engineers trained in automation</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>18 QA engineers trained in API automation</li>
       </ul>
     </div>
 
@@ -1502,7 +1502,7 @@ footer .wrap{display:grid;gap:14px}
 
   // headline: types a phrase, holds, deletes it, types the next; stops when motion is off (hover pause froze it mid-word while people read)
   // 13 lines, each must match a .sz span above: track record and testing craft, mixed with the human-experience side
-  var PH = [["From requirement review", " to test maintenance"], ["5 years in QA,", " across mobile, web and API"], ["I test for human experience:", " how it feels"], ["I trained 18 QA engineers", " in automation"], ["One codebase,", " four platforms tested"], ["API checks first,", " so UI tests stay small"], ["When users hesitate,", " I take note"], ["A flaky test is fixed", " before new ones"], ["I keep suites small", " enough to trust"], ["Real devices in CI", " on every build"], ["I maintain my tests", " long after launch"], ["I write tests", " my teammates can read"], ["My bug reports", " come with repro steps"]];
+  var PH = [["From requirement review", " to test maintenance"], ["5 years in QA,", " across mobile, web and API"], ["I'm human experience,", " not just pass or fail"], ["I taught API automation", " to 18 QA engineers"], ["Edge cases get found", " at requirement review"], ["API checks first,", " so UI tests stay small"], ["I watch where users", " slow down or get lost"], ["A flaky test is fixed", " before new ones"], ["I keep suites small", " enough to trust"], ["A red build tells you", " exactly what broke"], ["I maintain my tests", " long after launch"], ["I write tests", " my teammates can read"], ["Every bug I file", " can be reproduced"]];
   var rotator = document.getElementById('rotator'), tA = document.getElementById('tA'), tB = document.getElementById('tB');
   var pi = 0, ci = (PH[0][0] + PH[0][1]).length, del = true;
   function type(){
