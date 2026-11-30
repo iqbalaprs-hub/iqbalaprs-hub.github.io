@@ -139,7 +139,7 @@ section{padding:72px 0}
 .hero{padding:44px 0 64px}
 @media(min-width:900px){.hero{padding:64px 0 96px}}
 .hero-grid{display:grid;gap:40px;align-items:center}
-.hero-grid>*,.ai-row>*,.process>*,.about>*,.p-olx>*{min-width:0}
+.hero-grid>*,.process>*,.about>*,.p-olx>*{min-width:0}
 @media(min-width:980px){.hero-grid{grid-template-columns:1.05fr 1fr;gap:56px}}
 .hero-meta{display:flex;align-items:center;gap:6px;margin-bottom:22px}
 .badge{display:inline-flex;align-items:center;gap:10px;font-size:13px;padding:4px 14px 4px 4px;min-width:0;border-radius:999px;box-shadow:var(--ring);background:var(--card);max-width:100%}
@@ -300,10 +300,6 @@ section{padding:72px 0}
 .api-sc.bad{background:#FEE4E2;color:#B42318}
 .api pre{margin:0;padding:6px 8px;border-radius:8px;background:var(--surface);font:inherit;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
 .sim-api:not([data-res="1"]) .api-sc,.sim-api:not([data-res="1"]) .api-res{visibility:hidden}
-.risk{display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1 var(--mono);color:var(--ink-2)}
-.risk::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--muted)}
-.risk.hi::before{background:var(--red)}
-.risk.md::before{background:#4F7FC9}
 .lights{display:flex;gap:6px}
 
 /* trusted + stats */
@@ -330,7 +326,7 @@ section{padding:72px 0}
 
 /* bento */
 .bento{display:grid;gap:16px}
-@media(min-width:760px){.bento{grid-template-columns:repeat(6,1fr)}.b-a,.b-b{grid-column:span 3}.b-c,.b-d,.b-e{grid-column:span 2}.b-f{grid-column:span 6}}
+@media(min-width:760px){.bento{grid-template-columns:repeat(6,1fr)}.b-a,.b-b{grid-column:span 3}.b-c,.b-d,.b-e{grid-column:span 2}.b-f{grid-column:span 6;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px}.b-f .ico{margin-bottom:0}.b-f p{max-width:62ch}}
 .card{background:var(--surface);border-radius:var(--r-lg);padding:24px;position:relative;overflow:hidden}
 @media(min-width:900px){.card{padding:30px}}
 .card .ico{width:40px;height:40px;border-radius:12px;background:var(--card);box-shadow:var(--ring);display:grid;place-items:center;margin-bottom:40px}
@@ -338,7 +334,6 @@ section{padding:72px 0}
 .card p{color:var(--ink-2);font-size:15px;max-width:44ch}
 .card .tags{margin-top:16px}
 .card .tags .tag{background:var(--card);box-shadow:var(--ring)}
-.viz{margin-top:20px;background:var(--card);border-radius:var(--r);box-shadow:var(--ring);padding:16px;font:400 12.5px/1.7 var(--mono);overflow-x:auto;white-space:nowrap}
 .k{color:var(--code-k)}.s{color:var(--code-s)}.c{color:var(--muted)}
 
 /* device mockups (generic UI, no real app) */
@@ -432,8 +427,6 @@ section{padding:72px 0}
 /* demo taps play once when the card scrolls into view, not on an endless loop */
 .card .tap,.card .cta,.card .cta::before,.card .cta::after{animation-iteration-count:1;animation-play-state:paused}
 .card.in .tap,.card.in .cta,.card.in .cta::before,.card.in .cta::after{animation-play-state:running}
-.ai-row{display:grid;gap:16px}
-@media(min-width:900px){.ai-row{grid-template-columns:1fr 1.15fr;align-items:center}}
 
 /* projects */
 .projects{display:grid;gap:16px}
@@ -458,16 +451,18 @@ section{padding:72px 0}
 /* production features as case cards: no hosted screenshots, the live app is one link away */
 .proj-body .shots-label{font:500 12px var(--mono);color:var(--muted);margin-top:8px}
 .shots-label a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.feats{list-style:none;display:grid;gap:16px}
-@media(min-width:760px){.feats{grid-template-columns:1fr 1fr}}
-.feat{background:var(--surface);border-radius:var(--r);padding:20px;display:grid;gap:8px;align-content:start}
-.feat h4{font:450 18px/1.3 var(--display);letter-spacing:-.01em}
-.proj-body .feat p{font-size:14.5px}
 @media(min-width:900px){.p-olx .proj-body{padding:36px}}
-.areas{list-style:none;display:grid;gap:8px}
-@media(min-width:560px){.areas{grid-template-columns:1fr 1fr}}
-.areas li{display:flex;gap:10px;align-items:center;font-size:14.5px;padding:11px 12px;border-radius:12px;background:var(--surface)}
-.areas li svg{flex:none;color:var(--pass)}
+/* job description per company: lifecycle I was part of, then a STAR summary */
+.cycle{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:500 11.5px/1 var(--mono)}
+.cycle b{font-weight:500;color:var(--muted)}
+.cycle ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.cycle li{padding:6px 9px;border-radius:999px;background:var(--surface);color:var(--ink)}
+.star{display:grid;gap:8px}
+.star>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:12px;background:var(--surface)}
+.star dt{font:600 11px/1.75 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.star dd{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+@media(min-width:900px){.p-olx .star{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.star>div{grid-template-columns:1fr;gap:4px}}
 /* project art: screens of the features I tested, redrawn in HTML from the live product. Sizes inside .ox are the
    screen's own pixels (a 499px phone, a 1000px browser); zoom shrinks the whole screen to fit the frame. */
 .art{height:auto;background:radial-gradient(80% 90% at 10% 100%,var(--soft-a),transparent 65%),radial-gradient(70% 80% at 92% 0%,var(--soft-b),transparent 60%),#EEF1F4}
@@ -807,7 +802,7 @@ footer .wrap{display:grid;gap:14px}
   <div class="wrap">
     <span class="live" aria-hidden="true"></span>
     <b>Open to work</b>
-    <span class="sep hide-sm">|</span><span class="hide-sm">Full-time &amp; freelance SDET</span>
+    <span class="sep hide-sm">|</span><span class="hide-sm">SDET, full-time or freelance</span>
     <span class="sep hide-sm">|</span><span class="hide-sm">Bekasi, Jakarta area · Remote</span>
   </div>
 </div>
@@ -858,25 +853,23 @@ footer .wrap{display:grid;gap:14px}
         </button>
       </div>
       <h1 class="display rotator rv" id="rotator">
-        <span class="sr">I start with the flows users rely on most</span>
-        <span class="sz" aria-hidden="true"><span class="grad">I start with the flows</span> users rely on most</span>
+        <span class="sr">From requirement review to test maintenance</span>
+        <span class="sz" aria-hidden="true"><span class="grad">From requirement review</span> to test maintenance</span>
+        <span class="sz" aria-hidden="true"><span class="grad">5 years in QA,</span> across mobile, web and API</span>
         <span class="sz" aria-hidden="true"><span class="grad">I test for human experience:</span> how it feels</span>
-        <span class="sz" aria-hidden="true"><span class="grad">I ask questions early,</span> before code exists</span>
-        <span class="sz" aria-hidden="true"><span class="grad">I watch how people</span> actually use the app</span>
+        <span class="sz" aria-hidden="true"><span class="grad">I trained 18 QA engineers</span> in automation</span>
+        <span class="sz" aria-hidden="true"><span class="grad">One codebase,</span> four platforms tested</span>
         <span class="sz" aria-hidden="true"><span class="grad">API checks first,</span> so UI tests stay small</span>
         <span class="sz" aria-hidden="true"><span class="grad">When users hesitate,</span> I take note</span>
-        <span class="sz" aria-hidden="true"><span class="grad">A flaky test</span> is worth fixing properly</span>
-        <span class="sz" aria-hidden="true"><span class="grad">I look for the moments</span> users get stuck</span>
-        <span class="sz" aria-hidden="true"><span class="grad">I write tests</span> my teammates can read</span>
-        <span class="sz" aria-hidden="true"><span class="grad">A slow screen</span> is worth a bug report</span>
+        <span class="sz" aria-hidden="true"><span class="grad">A flaky test is fixed</span> before new ones</span>
         <span class="sz" aria-hidden="true"><span class="grad">I keep suites small</span> enough to trust</span>
-        <span class="sz" aria-hidden="true"><span class="grad">I check that errors</span> tell users what to do</span>
-        <span class="sz" aria-hidden="true"><span class="grad">My bug reports</span> come with steps to reproduce</span>
-        <span class="sz" aria-hidden="true"><span class="grad">Each missed bug</span> teaches me something</span>
-        <span class="sz" aria-hidden="true"><span class="grad">I share what I learn</span> with my team</span>
-        <span class="typed" aria-hidden="true"><span class="grad" id="tA">I start with the flows</span><span id="tB"> users rely on most</span><span class="caret"></span></span>
+        <span class="sz" aria-hidden="true"><span class="grad">Real devices in CI</span> on every build</span>
+        <span class="sz" aria-hidden="true"><span class="grad">I maintain my tests</span> long after launch</span>
+        <span class="sz" aria-hidden="true"><span class="grad">I write tests</span> my teammates can read</span>
+        <span class="sz" aria-hidden="true"><span class="grad">My bug reports</span> come with repro steps</span>
+        <span class="typed" aria-hidden="true"><span class="grad" id="tA">From requirement review</span><span id="tB"> to test maintenance</span><span class="caret"></span></span>
       </h1>
-      <p class="lead rv">I'm Iqbal, an SDET with 5 years in QA, testing mobile, web and API.</p>
+      <p class="lead rv">I'm Iqbal, an SDET with 5 years in QA. I stay with each feature from the first requirement review through deployment, and I keep its automated tests working after launch.</p>
       <div class="cta-row rv">
         <a class="btn btn-dark" href="#contact">Get in touch</a>
         <a class="btn btn-light" href="assets/Iqbal-Apriansyah-SDET-CV.pdf" download="Iqbal-Apriansyah-SDET-CV.pdf">
@@ -885,7 +878,7 @@ footer .wrap{display:grid;gap:14px}
       <ul class="checks rv">
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Android, iOS, web and API</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Real-device cloud in CI</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Bekasi, open to remote</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>18 QA engineers trained in automation</li>
       </ul>
     </div>
 
@@ -1147,24 +1140,10 @@ footer .wrap{display:grid;gap:14px}
       </article>
 
       <article class="card b-f rv">
-        <div class="ai-row">
-          <div>
-            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></span>
-            <h3>AI-assisted test design</h3>
-            <p>I use agentic AI to draft specs from test designs, then check each locator on the real screen.</p>
-            <div class="tags"><span class="tag">Claude Code</span><span class="tag">Hermes Agent</span></div>
-          </div>
-          <div class="viz" aria-hidden="true">
-            <span class="c">// test design → spec</span><br>
-            <span class="k">it</span>(<span class="s">'As a User, I am charged exactly my cart total'</span>, <span class="k">async</span> () =&gt; {<br>
-            &nbsp;&nbsp;<span class="k">await</span> auth.signIn(testUser);<br>
-            &nbsp;&nbsp;<span class="k">const</span> total = <span class="k">await</span> cartPage.total();<br>
-            &nbsp;&nbsp;<span class="k">await</span> checkoutPage.payWith(<span class="s">'saved-card'</span>);<br>
-            &nbsp;&nbsp;<span class="c">// guardrail: locator must exist</span><br>
-            &nbsp;&nbsp;<span class="k">await</span> expect(orderPage.total).toHaveText(total);<br>
-            });
-          </div>
-        </div>
+        <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div><h3>AI agents in daily work</h3>
+        <p>AI agents are part of how I work every day, from writing specs to research and debugging. I review everything they produce, and nothing reaches the suite until I've checked it on the real screen.</p></div>
+        <div class="tags"><span class="tag">Claude Code</span><span class="tag">Hermes Agent</span></div>
       </article>
     </div>
     <div class="stack">
@@ -1280,28 +1259,13 @@ footer .wrap{display:grid;gap:14px}
           <span class="co-line">PT Astra Digital Mobil · SDET · since 2025</span>
           <h3 style="font-size:26px">OLX Indonesia</h3>
           <p class="shots-label">Live on Android, iOS and web · <a href="https://www.olx.co.id/" target="_blank" rel="noopener">OLX app ↗</a></p>
-          <ul class="feats">
-            <li class="feat">
-              <span class="risk hi">High risk · used cars</span>
-              <h4>Price guidance</h4>
-              <p>Market range and instant-sell offer. If it breaks, cars get mispriced.</p>            </li>
-            <li class="feat">
-              <span class="risk hi">High risk · motorcycles</span>
-              <h4>Price recommendation</h4>
-              <p>Local range beside down payment and tenor. If it breaks, bikes get mispriced.</p>            </li>
-            <li class="feat">
-              <span class="risk hi">High risk · motorcycles</span>
-              <h4>Three-step ad form</h4>
-              <p>Required fields per category. If it breaks, listings stop.</p>            </li>
-            <li class="feat">
-              <span class="risk md">Medium risk · My Ads</span>
-              <h4>My Ads filters</h4>
-              <p>Status, category, republish and expiry. If it breaks, ads go missing.</p>            </li>
-          </ul>          <ul class="areas">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Brand catalog pages</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Paid ad promotions</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reusable flows across squads</li>
-          </ul>
+          <div class="cycle"><b>Involved in</b><ol><li>Requirements</li><li>Test design</li><li>Development</li><li>Deployment</li><li>Test maintenance</li></ol></div>
+          <dl class="star">
+            <div><dt>Situation</dt><dd>OLX Indonesia sells cars and motorcycles on Android, iOS and web. A wrong price estimate there costs sellers real money.</dd></div>
+            <div><dt>Task</dt><dd>Keep pricing and listing releases safe on every platform, from one automation codebase.</dd></div>
+            <div><dt>Action</dt><dd>I review requirements with product and engineering, write the test design and automate it in TypeScript with WebdriverIO, Appium and Playwright. Smoke tests run on every build; full regression runs on real LambdaTest devices before each release. I also built shared flows that other squads reuse.</dd></div>
+            <div><dt>Result</dt><dd>Price guidance, price recommendation, the ad form and My Ads filters shipped to production with tests on four platforms from one codebase. I keep those suites green as the features change.</dd></div>
+          </dl>
           <div class="tags"><span class="tag">TypeScript</span><span class="tag">WebdriverIO</span><span class="tag">Appium</span><span class="tag">Playwright</span><span class="tag">LambdaTest</span></div>
         </div>
       </article>
@@ -1331,7 +1295,13 @@ footer .wrap{display:grid;gap:14px}
           <img class="brand-logo tall" src="assets/logo-ekatalog.webp" alt="INAPROC Katalog Elektronik" width="430" height="119">
           <span class="co-line">Telkom Indonesia · QA Engineer · 2023 to 2025</span>
           <h3>e-Katalog (INAPROC)</h3>
-          <p>National procurement catalog, from test plan to UAT. BDD automation for REST, GraphQL and UI.</p>
+          <div class="cycle"><b>Involved in</b><ol><li>Requirements</li><li>Test plan</li><li>Development</li><li>Deployment &amp; UAT</li><li>Test maintenance</li></ol></div>
+          <dl class="star">
+            <div><dt>Situation</dt><dd>e-Katalog is the national procurement catalog where government buyers order from registered vendors.</dd></div>
+            <div><dt>Task</dt><dd>Own quality for each feature, from test plan to UAT.</dd></div>
+            <div><dt>Action</dt><dd>I reviewed requirements, wrote the test plans and built BDD automation in Ruby and Cucumber for REST, GraphQL and UI. I tested each deployment, supported UAT and updated the suites when features changed.</dd></div>
+            <div><dt>Result</dt><dd>Features reached UAT with automated API and UI coverage already in place.</dd></div>
+          </dl>
           <a class="ext" href="https://katalog.inaproc.id/" target="_blank" rel="noopener">katalog.inaproc.id ↗</a>
           <div class="tags"><span class="tag">Ruby</span><span class="tag">Cucumber</span><span class="tag">GraphQL</span></div>
         </div>
@@ -1363,7 +1333,13 @@ footer .wrap{display:grid;gap:14px}
           <img class="brand-logo" src="assets/logo-sirclo.webp" alt="SIRCLO" width="277" height="72">
           <span class="co-line">SIRCLO · QA Engineer · 2022 to 2023</span>
           <h3>Commerce SaaS</h3>
-          <p>Used by brands to sell online. Cypress regression and API tests.</p>
+          <div class="cycle"><b>Involved in</b><ol><li>Requirements</li><li>Test design</li><li>Development</li><li>Deployment</li><li>Test maintenance</li></ol></div>
+          <dl class="star">
+            <div><dt>Situation</dt><dd>Brands sell online through SIRCLO's commerce platform.</dd></div>
+            <div><dt>Task</dt><dd>Catch regressions before a release reaches the brands' stores.</dd></div>
+            <div><dt>Action</dt><dd>I joined at requirement review, wrote Cypress regression suites and API tests in Postman from the Swagger specs, ran them before every deployment and maintained them as features changed.</dd></div>
+            <div><dt>Result</dt><dd>Regressions turned up in pre-release runs, before brands saw them.</dd></div>
+          </dl>
           <div class="tags"><span class="tag">Cypress</span><span class="tag">Postman</span><span class="tag">Swagger</span></div>
         </div>
       </article>
@@ -1408,7 +1384,13 @@ footer .wrap{display:grid;gap:14px}
           <img class="brand-logo" src="assets/logo-wehelpyou.webp" alt="Wehelpyou" width="368" height="72">
           <span class="co-line">Wehelpyou · QA Staff · 2021 to 2022</span>
           <h3>Wehelpyou Delivery</h3>
-          <p>Delivery app on iOS and Android. I turned PRDs into test plans and tested by hand.</p>
+          <div class="cycle"><b>Involved in</b><ol><li>PRD review</li><li>Test plan</li><li>Development</li><li>Deployment</li><li>Test maintenance</li></ol></div>
+          <dl class="star">
+            <div><dt>Situation</dt><dd>Wehelpyou runs a delivery app on iOS and Android.</dd></div>
+            <div><dt>Task</dt><dd>Turn product requirements into test coverage for every release.</dd></div>
+            <div><dt>Action</dt><dd>I turned PRDs into test plans and test cases, tested each build by hand on both platforms and retested fixes up to deployment. Katalon covered the checks we repeated every release.</dd></div>
+            <div><dt>Result</dt><dd>Each release went out with a test plan traced back to its PRD.</dd></div>
+          </dl>
           <a class="ext" href="https://www.wehelpyou.id/" target="_blank" rel="noopener">wehelpyou.id ↗</a>
           <div class="tags"><span class="tag">Manual QA</span><span class="tag">Katalon</span></div>
         </div>
@@ -1461,7 +1443,7 @@ footer .wrap{display:grid;gap:14px}
       <h2 class="display rv">Quick <span class="grad">answers</span></h2>
     </div>
     <div class="rv">
-      <details open><summary>Open to remote?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. I'm also open to relocating abroad, such as to Malaysia, Japan or the US.</p></details>
+      <details open><summary>Open to remote?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes.</p></details>
       <details><summary>Notice period?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>One month.</p></details>
       <details><summary>Which languages do you test in?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>TypeScript and JavaScript daily; Ruby, Python and SQL when needed.</p></details>
       <details><summary>Performance testing?<span class="pm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not my focus. I specialize in functional testing on web, mobile and API.</p></details>
@@ -1524,8 +1506,8 @@ footer .wrap{display:grid;gap:14px}
   menu.addEventListener('click', function(e){ if (e.target.tagName === 'A' && menu.classList.contains('open')) btn.click(); });
 
   // headline: types a phrase, holds, deletes it, types the next; stops when motion is off (hover pause froze it mid-word while people read)
-  // 15 principles: testing craft interleaved with the human-experience side (how the app feels to the person using it)
-  var PH = [["I start with the flows", " users rely on most"], ["I test for human experience:", " how it feels"], ["I ask questions early,", " before code exists"], ["I watch how people", " actually use the app"], ["API checks first,", " so UI tests stay small"], ["When users hesitate,", " I take note"], ["A flaky test", " is worth fixing properly"], ["I look for the moments", " users get stuck"], ["I write tests", " my teammates can read"], ["A slow screen", " is worth a bug report"], ["I keep suites small", " enough to trust"], ["I check that errors", " tell users what to do"], ["My bug reports", " come with steps to reproduce"], ["Each missed bug", " teaches me something"], ["I share what I learn", " with my team"]];
+  // 13 lines, each must match a .sz span above: track record and testing craft, mixed with the human-experience side
+  var PH = [["From requirement review", " to test maintenance"], ["5 years in QA,", " across mobile, web and API"], ["I test for human experience:", " how it feels"], ["I trained 18 QA engineers", " in automation"], ["One codebase,", " four platforms tested"], ["API checks first,", " so UI tests stay small"], ["When users hesitate,", " I take note"], ["A flaky test is fixed", " before new ones"], ["I keep suites small", " enough to trust"], ["Real devices in CI", " on every build"], ["I maintain my tests", " long after launch"], ["I write tests", " my teammates can read"], ["My bug reports", " come with repro steps"]];
   var rotator = document.getElementById('rotator'), tA = document.getElementById('tA'), tB = document.getElementById('tB');
   var pi = 0, ci = (PH[0][0] + PH[0][1]).length, del = true;
   function type(){
