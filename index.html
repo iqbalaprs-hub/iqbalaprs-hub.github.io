@@ -319,6 +319,13 @@ section{padding:72px 0}
 .portrait{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;max-height:600px;background:radial-gradient(70% 60% at 30% 25%,rgba(125,166,227,.55),transparent 70%),radial-gradient(70% 60% at 80% 80%,rgba(225,76,46,.45),transparent 70%),#EEE9E4}
 .portrait img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:94%;width:auto;max-width:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.18));mask-image:linear-gradient(#000 80%,transparent);-webkit-mask-image:linear-gradient(#000 80%,transparent)}
 .portrait .stamp{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:7px 12px;font:500 12px var(--mono);color:#000}
+.portrait canvas.p3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.portrait.on3d{background:#EEE9E4}
+.portrait.on3d img{opacity:0}
+/* project art parallax: parallax.js sets --sp from -1 (card entering) to 1 (card leaving) */
+.ox-row>*{transform:translateY(calc(var(--sp,0) * -12px));transition:none}
+.ox-row>:nth-child(even){transform:translateY(calc(var(--sp,0) * -22px))}
+.proj-art .lbl,.proj-art .pass-stamp{transform:translateY(calc(var(--sp,0) * 10px))}
 .portrait .stamp i{width:8px;height:8px;border-radius:50%;background:var(--pass)}
 .about h2{margin-bottom:16px}
 .about .lead{margin-bottom:24px}
@@ -1677,6 +1684,7 @@ footer .wrap{display:grid;gap:14px}
 })();
 </script>
 <script src="bugyy.js" defer></script>
+<script type="module" src="parallax.js"></script>
 <script>
 // the cat starts unless motion is paused; the pause button destroys and remounts it
 window.mountCat = function(){ if (window.mountBugyy && !window.bugyyDestroy) window.bugyyDestroy = window.mountBugyy({ name: 'Bugyy', storageKey: 'bugyy-cat-v1', below: 'header.nav', ignoreReducedMotion: true }); };
